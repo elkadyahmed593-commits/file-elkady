@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام محاسبة شركات المقاولات</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--bd:#e2e8f0;--pri:#0b2545;--acc:#f97316;--ok:#15803d;--bad:#dc2626;--soft:#eef2f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#e8eef7;--mut:#94a3b8;--bd:#223049;--pri:#cfe0ff;--ok:#4ade80;--bad:#f87171;--soft:#1a2740;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#e8eef7;--mut:#94a3b8;--bd:#223049;--pri:#cfe0ff;--ok:#4ade80;--bad:#f87171;--soft:#1a2740;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;background:var(--bg)}
+button,input,select{font-family:inherit;font-size:1rem;color:var(--tx)}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:linear-gradient(135deg,#0b2545,#13396b);color:#fff;padding:14px 16px 0}
+.top .r{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.lg{width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-size:1.4rem}
+.top h1{font-size:1.1rem;line-height:1.3}.top small{opacity:.75}
+.gear{margin-inline-start:auto;background:rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:8px 12px}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:1100px;margin:10px auto 0;scrollbar-width:none}
+.tabs button{flex:none;background:none;color:#cbd5e1;padding:10px 16px;border-radius:12px 12px 0 0;font-size:.95rem}
+.tabs button.on{background:var(--bg);color:var(--pri);font-weight:bold}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.g{display:grid;gap:12px}.k{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px}
+.kp small{color:var(--mut);display:block;font-size:.8rem}.kp b{font-size:1.35rem;display:block}.kp i{font-style:normal;font-size:.75rem;color:var(--mut)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+h2{font-size:1.05rem;margin:18px 0 10px;color:var(--pri)}
+.bar{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.btn{background:var(--acc);color:#fff;padding:10px 18px;border-radius:12px;font-weight:bold}.btn.al{background:var(--soft);color:var(--tx)}.btn.sm{padding:6px 12px;font-size:.85rem}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 8px;text-align:start;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mut);font-weight:normal;font-size:.8rem}
+.tg{font-size:.75rem;padding:2px 10px;border-radius:10px;background:var(--soft);color:var(--tx)}
+.tg.in,.tg.ext{background:rgba(22,163,74,.15);color:var(--ok)}.tg.out,.tg.bill,.tg.exp{background:rgba(220,38,38,.12);color:var(--bad)}
+select,input[type=text],input[type=number],input[type=date],input:not([type]){width:100%;padding:11px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);margin-bottom:10px}
+label{font-size:.85rem;color:var(--mut);display:block;margin-bottom:3px}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sb{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.sb h3{margin-bottom:12px}.ck{display:flex!important;gap:8px;align-items:center;margin-bottom:10px}.ck input{width:auto;margin:0}
+.em{text-align:center;color:var(--mut);padding:26px 0}
+.flt{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.flt select{width:auto;flex:1;margin:0;min-width:130px}
+.note{font-size:.78rem;color:var(--mut);margin-top:14px}
+@media (min-width:700px){.sh{align-items:center}.sb{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="r"><div class="lg">🏗️</div><div><h1 id="co">شركة المقاولات الحديثة</h1><small>نظام المحاسبة والمشاريع</small></div><button class="gear" id="gr" aria-label="الإعدادات">⚙️ إعدادات</button></div><div class="tabs" id="tb"></div></div>
+<main id="m"></main>
+<script>
+var KEY="cacc1",TY={ext:"مستخلص (إيراد)",in:"تحصيل من عميل",bill:"فاتورة مورد/مقاول",out:"سداد لمورد",exp:"مصروف نقدي"},CT=["مواد بناء","عمالة","معدات","مقاولو باطن","نقل وشحن","مصروفات إدارية","أخرى"],MN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var $=function(s){return document.querySelector(s)},tab="dash",D;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fm(n){return Math.round(n).toLocaleString("en-US")}
+function iso(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10)}
+function seed(){var t=[],id=1;function a(n,ty,p,pt,c,net,v,d){t.push({id:id++,d:iso(d),ty:ty,p:p,pt:pt,c:c,net:net,vat:v?net*.14:0,n:""})}
+a(0,"ext",1,"شركة الأفق العقارية","",1500000,1,150);a(0,"in",1,"شركة الأفق العقارية","",1000000,0,140);a(0,"bill",1,"حديد المصرية","مواد بناء",600000,1,130);a(0,"out",1,"حديد المصرية","",400000,0,120);a(0,"bill",1,"خرسانة الجيزة","مواد بناء",450000,1,100);a(0,"out",1,"خرسانة الجيزة","",450000,0,90);a(0,"exp",1,"","عمالة",220000,0,80);a(0,"ext",1,"شركة الأفق العقارية","",2000000,1,60);a(0,"in",1,"شركة الأفق العقارية","",1500000,0,45);
+a(0,"ext",2,"مجموعة الدلتا","",1100000,1,110);a(0,"in",2,"مجموعة الدلتا","",1254000,0,100);a(0,"bill",2,"مقاول الباطن - النور","مقاولو باطن",500000,1,70);a(0,"out",2,"مقاول الباطن - النور","",300000,0,50);a(0,"exp",2,"","نقل وشحن",45000,0,30);
+a(0,"ext",3,"أ. محمود الشريف","",2200000,0,170);a(0,"in",3,"أ. محمود الشريف","",2200000,0,160);a(0,"bill",3,"حديد المصرية","مواد بناء",1300000,0,165);a(0,"out",3,"حديد المصرية","",1300000,0,150);
+return{co:"شركة المقاولات الحديثة",nx:100,p:[{id:1,name:"برج السلام السكني - التجمع",cl:"شركة الأفق العقارية",cv:12000000,st:"جاري"},{id:2,name:"مصنع الدلتا للأغذية",cl:"مجموعة الدلتا",cv:5500000,st:"جاري"},{id:3,name:"فيلا الشروق",cl:"أ. محمود الشريف",cv:2200000,st:"منتهي"}],t:t}}
+function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.p)D=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function S(a){var r={rev:0,cost:0,cash:0,ar:0,ap:0,vo:0,vi:0,coll:0};a.forEach(function(x){var tt=x.net+x.vat;if(x.ty==="ext"){r.rev+=x.net;r.ar+=tt;r.vo+=x.vat}else if(x.ty==="in"){r.ar-=tt;r.cash+=tt;r.coll+=tt}else if(x.ty==="bill"){r.cost+=x.net;r.ap+=tt;r.vi+=x.vat}else if(x.ty==="out"){r.ap-=tt;r.cash-=tt}else{r.cost+=x.net;r.cash-=tt;r.vi+=x.vat}});r.profit=r.rev-r.cost;return r}
+function pn(id){var p=D.p.filter(function(x){return x.id===id})[0];return p?p.name:"عام"}
+function cl(v){return v<0?"bad":"ok"}
+function kp(l,v,s,c){return'<div class="c kp"><small>'+l+'</small><b class="'+(c||"")+'">'+fm(v)+'</b><i>'+s+'</i></div>'}
+function dash(){var s=S(D.t),now=new Date,ms=[],i;for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push({k:d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2),l:MN[d.getMonth()],r:0,c:0})}
+D.t.forEach(function(x){var m=ms.filter(function(q){return q.k===x.d.slice(0,7)})[0];if(!m)return;if(x.ty==="ext")m.r+=x.net;else if(x.ty==="bill"||x.ty==="exp")m.c+=x.net});
+var mx=Math.max.apply(null,ms.map(function(m){return Math.max(m.r,m.c)}).concat([1])),sv='<svg viewBox="0 0 360 170" style="width:100%" role="img" aria-label="الإيرادات والمصروفات الشهرية">';
+ms.forEach(function(m,k){var x=k*60+8,h1=m.r/mx*120,h2=m.c/mx*120;sv+='<rect x="'+x+'" y="'+(130-h1)+'" width="20" height="'+h1+'" rx="4" fill="#f97316"/><rect x="'+(x+24)+'" y="'+(130-h2)+'" width="20" height="'+h2+'" rx="4" fill="#64748b"/><text x="'+(x+22)+'" y="150" text-anchor="middle" font-size="11" fill="currentColor">'+m.l+'</text>'});sv+='</svg>';
+var pr=D.p.map(function(p){var q=S(D.t.filter(function(x){return x.p===p.id})),pc=Math.min(100,q.rev/p.cv*100);return'<div style="margin-bottom:12px"><div class="row"><b>'+esc(p.name)+'</b><span class="'+cl(q.profit)+'">'+fm(q.profit)+'</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><small style="color:var(--mut)">منجز مالياً '+Math.round(pc)+'% من '+fm(p.cv)+'</small></div>'}).join("");
+var lt=D.t.slice().sort(function(a,b){return b.d<a.d?-1:1}).slice(0,6).map(function(x){return'<tr><td>'+x.d+'</td><td><span class="tg '+x.ty+'">'+TY[x.ty]+'</span></td><td>'+esc(x.pt||x.c)+'</td><td>'+fm(x.net+x.vat)+'</td></tr>'}).join("");
+$("#m").innerHTML='<div class="g k">'+kp("الإيرادات (مستخلصات)",s.rev,"قبل الضريبة")+kp("المصروفات والتكاليف",s.cost,"فواتير ومصروفات")+kp("صافي الربح",s.profit,"هامش "+(s.rev?Math.round(s.profit/s.rev*100):0)+"%",cl(s.profit))+kp("الرصيد النقدي",s.cash,"خزينة وبنك",cl(s.cash))+kp("مستحقات لنا (عملاء)",s.ar,"مستخلصات لم تُحصَّل")+kp("مستحقات علينا (موردون)",s.ap,"فواتير لم تُسدَّد")+kp("ضريبة القيمة المضافة",s.vo-s.vi,"مستحقة = مخرجات − مدخلات")+'</div><div class="g two"><div><h2>الإيرادات والمصروفات (6 شهور)</h2><div class="c">'+sv+'<small style="color:var(--mut)">🟧 إيرادات &nbsp; ⬛ مصروفات</small></div></div><div><h2>تقدم المشاريع</h2><div class="c">'+(pr||'<div class="em">لا توجد مشاريع</div>')+'</div></div></div><h2>آخر القيود</h2><div class="c tw"><table><tr><th>التاريخ</th><th>النوع</th><th>الطرف</th><th>الإجمالي</th></tr>'+lt+'</table></div>'}
+function proj(){var h='<div class="row"><h2 style="margin:0">المشاريع</h2><button class="btn" data-a="np">+ مشروع</button></div><div class="g two" style="margin-top:12px">';
+D.p.forEach(function(p){var q=S(D.t.filter(function(x){return x.p===p.id})),has=D.t.some(function(x){return x.p===p.id});h+='<div class="c"><div class="row"><b>'+esc(p.name)+'</b><span class="tg">'+esc(p.st)+'</span></div><small style="color:var(--mut)">العميل: '+esc(p.cl)+'</small><div class="bar"><i style="width:'+Math.min(100,q.rev/p.cv*100)+'%"></i></div><table><tr><td>قيمة العقد</td><td>'+fm(p.cv)+'</td></tr><tr><td>المستخلصات</td><td>'+fm(q.rev)+'</td></tr><tr><td>المحصَّل</td><td>'+fm(q.coll)+'</td></tr><tr><td>التكاليف</td><td>'+fm(q.cost)+'</td></tr><tr><td><b>الربح</b></td><td class="'+cl(q.profit)+'"><b>'+fm(q.profit)+'</b> ('+(q.rev?Math.round(q.profit/q.rev*100):0)+'%)</td></tr><tr><td>متبقي من العميل</td><td>'+fm(q.ar)+'</td></tr></table>'+(has?"":'<button class="btn al sm" data-a="dp" data-i="'+p.id+'">حذف</button>')+'</div>'});
+$("#m").innerHTML=h+'</div>'+(D.p.length?"":'<div class="em">أضف أول مشروع</div>')}
+var fy="",fp="";
+function txs(){var l=D.t.filter(function(x){return(!fy||x.ty===fy)&&(!fp||x.p==fp)}).sort(function(a,b){return b.d<a.d?-1:b.d>a.d?1:b.id-a.id});
+$("#m").innerHTML='<div class="row"><h2 style="margin:0">القيود المحاسبية</h2><button class="btn" data-a="nt">+ قيد جديد</button></div><div class="flt" style="margin-top:12px"><select id="f1"><option value="">كل الأنواع</option>'+Object.keys(TY).map(function(k){return'<option value="'+k+'"'+(fy===k?" selected":"")+'>'+TY[k]+'</option>'}).join("")+'</select><select id="f2"><option value="">كل المشاريع</option>'+D.p.map(function(p){return'<option value="'+p.id+'"'+(fp==p.id?" selected":"")+'>'+esc(p.name)+'</option>'}).join("")+'</select></div><div class="c tw"><table><tr><th>التاريخ</th><th>النوع</th><th>المشروع</th><th>الطرف / البند</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th><th></th></tr>'+(l.length?l.map(function(x){return'<tr><td>'+x.d+'</td><td><span class="tg '+x.ty+'">'+TY[x.ty]+'</span></td><td>'+esc(pn(x.p))+'</td><td>'+esc(x.pt||x.c)+'</td><td>'+fm(x.net)+'</td><td>'+fm(x.vat)+'</td><td><b>'+fm(x.net+x.vat)+'</b></td><td><button class="btn al sm" data-a="dt" data-i="'+x.id+'">حذف</button></td></tr>'}).join(""):'<tr><td colspan="8" class="em">لا توجد قيود</td></tr>')+'</table></div>'}
+function parties(){var m={};D.t.forEach(function(x){if(!x.pt)return;var o=m[x.pt]||(m[x.pt]={c:0,s:0,n:x.pt});var tt=x.net+x.vat;if(x.ty==="ext")o.c+=tt;else if(x.ty==="in")o.c-=tt;else if(x.ty==="bill")o.s+=tt;else if(x.ty==="out")o.s-=tt});
+var a=Object.keys(m).map(function(k){return m[k]});
+$("#m").innerHTML='<h2 style="margin-top:0">العملاء والموردون</h2><div class="c tw"><table><tr><th>الطرف</th><th>مستحق لنا</th><th>مستحق علينا</th><th></th></tr>'+a.map(function(o){return'<tr><td>'+esc(o.n)+'</td><td class="'+(o.c>0?"ok":"")+'">'+fm(o.c)+'</td><td class="'+(o.s>0?"bad":"")+'">'+fm(o.s)+'</td><td><button class="btn al sm" data-a="st" data-n="'+esc(o.n)+'">كشف حساب</button></td></tr>'}).join("")+'</table></div>'}
+function rep(){var s=S(D.t),rows=D.p.map(function(p){var q=S(D.t.filter(function(x){return x.p===p.id}));return'<tr><td>'+esc(p.name)+'</td><td>'+fm(p.cv)+'</td><td>'+fm(q.rev)+'</td><td>'+fm(q.cost)+'</td><td class="'+cl(q.profit)+'">'+fm(q.profit)+'</td><td>'+(q.rev?Math.round(q.profit/q.rev*100):0)+'%</td><td>'+fm(q.ar)+'</td></tr>'}).join("");
+$("#m").innerHTML='<div class="row"><h2 style="margin:0">التقارير</h2><button class="btn" data-a="csv">نسخ القيود CSV</button></div><h2>ربحية المشاريع</h2><div class="c tw"><table><tr><th>المشروع</th><th>العقد</th><th>الإيراد</th><th>التكلفة</th><th>الربح</th><th>الهامش</th><th>متبقي عند العميل</th></tr>'+rows+'<tr><td><b>الإجمالي</b></td><td>'+fm(D.p.reduce(function(a,p){return a+p.cv},0))+'</td><td><b>'+fm(s.rev)+'</b></td><td><b>'+fm(s.cost)+'</b></td><td class="'+cl(s.profit)+'"><b>'+fm(s.profit)+'</b></td><td></td><td>'+fm(s.ar)+'</td></tr></table></div><h2>ملخص مالي</h2><div class="g k">'+kp("ضريبة مخرجات (مبيعات)",s.vo,"")+kp("ضريبة مدخلات (مشتريات)",s.vi,"")+kp("صافي الضريبة المستحقة",s.vo-s.vi,"للإقرار الضريبي")+kp("الرصيد النقدي",s.cash,"",cl(s.cash))+'</div><p class="note">التقارير تقديرية حسب القيود المُدخلة، وتحتاج مراجعة محاسب قانوني قبل أي إقرار رسمي.</p>'}
+function sheet(h){var o=document.createElement("div");o.className="sh";o.innerHTML='<div class="sb">'+h+'</div>';document.body.appendChild(o);o.addEventListener("click",function(e){if(e.target===o||e.target.dataset.x)o.remove()});return o}
+function nt(){var h=sheet('<h3>قيد جديد</h3><label>النوع</label><select id="a1">'+Object.keys(TY).map(function(k){return'<option value="'+k+'">'+TY[k]+'</option>'}).join("")+'</select><label>المشروع</label><select id="a2">'+D.p.map(function(p){return'<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join("")+'</select><label>العميل / المورد</label><input id="a3" list="pl" placeholder="اسم الطرف"><datalist id="pl">'+D.t.map(function(x){return x.pt}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).map(function(v){return'<option value="'+esc(v)+'">'}).join("")+'</datalist><label>التصنيف</label><select id="a4">'+CT.map(function(c){return"<option>"+c+"</option>"}).join("")+'</select><label>المبلغ قبل الضريبة (ج.م)</label><input id="a5" type="number" min="0" inputmode="decimal"><label class="ck"><input type="checkbox" id="a6"> إضافة ضريبة قيمة مضافة 14%</label><label>التاريخ</label><input id="a7" type="date" value="'+iso(0)+'"><button class="btn" id="sv" style="width:100%">حفظ القيد</button><button class="btn al" data-x="1" style="width:100%;margin-top:8px">إلغاء</button>');
+if(!D.p.length){h.remove();return}
+h.querySelector("#sv").onclick=function(){var ty=h.querySelector("#a1").value,pt=h.querySelector("#a3").value.trim(),net=parseFloat(h.querySelector("#a5").value);if(!(net>0)){h.querySelector("#a5").focus();return}if(ty!=="exp"&&!pt){h.querySelector("#a3").focus();return}
+var vat=h.querySelector("#a6").checked&&(ty==="ext"||ty==="bill"||ty==="exp")?net*.14:0;D.t.push({id:D.nx++,d:h.querySelector("#a7").value||iso(0),ty:ty,p:+h.querySelector("#a2").value,pt:pt,c:ty==="exp"||ty==="bill"?h.querySelector("#a4").value:"",net:net,vat:vat,n:""});save();h.remove();render()}}
+function np(){var h=sheet('<h3>مشروع جديد</h3><label>اسم المشروع</label><input id="b1"><label>العميل</label><input id="b2"><label>قيمة العقد (ج.م)</label><input id="b3" type="number" min="0"><label>الحالة</label><select id="b4"><option>جاري</option><option>منتهي</option><option>متوقف</option></select><button class="btn" id="sv" style="width:100%">حفظ</button><button class="btn al" data-x="1" style="width:100%;margin-top:8px">إلغاء</button>');
+h.querySelector("#sv").onclick=function(){var n=h.querySelector("#b1").value.trim(),c=parseFloat(h.querySelector("#b3").value);if(!n){h.querySelector("#b1").focus();return}if(!(c>0)){h.querySelector("#b3").focus();return}D.p.push({id:D.nx++,name:n,cl:h.querySelector("#b2").value.trim(),cv:c,st:h.querySelector("#b4").value});save();h.remove();render()}}
+function stm(n){var bal=0,isC=D.t.some(function(x){return x.pt===n&&(x.ty==="ext"||x.ty==="in")}),rows=D.t.filter(function(x){return x.pt===n}).sort(function(a,b){return a.d<b.d?-1:1}).map(function(x){var tt=x.net+x.vat,dr=0,cr=0;if(x.ty==="ext"||x.ty==="bill")dr=tt;else cr=tt;bal+=dr-cr;return'<tr><td>'+x.d+'</td><td>'+TY[x.ty]+'</td><td>'+(dr?fm(dr):"")+'</td><td>'+(cr?fm(cr):"")+'</td><td>'+fm(bal)+'</td></tr>'}).join("");
+sheet('<h3>كشف حساب: '+esc(n)+'</h3><div class="tw"><table><tr><th>التاريخ</th><th>البيان</th><th>مدين/مستحق</th><th>دائن/مسدد</th><th>الرصيد</th></tr>'+rows+'</table></div><p class="note">الرصيد الأخير = '+fm(bal)+' ج.م '+(isC?"(مستحق لنا عند العميل)":"(مستحق علينا للمورد)")+'</p><button class="btn al" data-x="1" style="width:100%;margin-top:10px">إغلاق</button>')}
+function csv(){var r=["التاريخ,النوع,المشروع,الطرف,التصنيف,قبل الضريبة,الضريبة,الإجمالي"].concat(D.t.map(function(x){return[x.d,TY[x.ty],pn(x.p),x.pt,x.c,x.net,x.vat,x.net+x.vat].map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")})).join("\n");
+var h=sheet('<h3>القيود بصيغة CSV</h3><p class="note">انسخ النص والصقه في Excel أو Google Sheets.</p><textarea id="ct" rows="8" style="width:100%;border-radius:12px;padding:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)"></textarea><button class="btn" id="cp" style="width:100%;margin-top:8px">نسخ</button><button class="btn al" data-x="1" style="width:100%;margin-top:8px">إغلاق</button>'),t=h.querySelector("#ct");t.value=r;
+h.querySelector("#cp").onclick=function(){t.select();try{navigator.clipboard.writeText(r).then(function(){h.querySelector("#cp").textContent="تم النسخ ✅"},function(){document.execCommand("copy")})}catch(e){try{document.execCommand("copy")}catch(z){}}}}
+function settings(){var h=sheet('<h3>الإعدادات</h3><label>اسم الشركة</label><input id="s1"><button class="btn" id="s2" style="width:100%">حفظ الاسم</button><button class="btn al" id="s3" style="width:100%;margin-top:8px">إعادة البيانات التجريبية</button><button class="btn al" id="s4" style="width:100%;margin-top:8px">بدء بقاعدة بيانات فارغة</button><p class="note">البيانات محفوظة على هذا الجهاز فقط.</p><button class="btn al" data-x="1" style="width:100%;margin-top:8px">إغلاق</button>');h.querySelector("#s1").value=D.co;
+h.querySelector("#s2").onclick=function(){D.co=h.querySelector("#s1").value.trim()||D.co;save();h.remove();render()};h.querySelector("#s3").onclick=function(){D=seed();save();h.remove();render()};h.querySelector("#s4").onclick=function(){D={co:D.co,nx:1,p:[],t:[]};save();h.remove();render()}}
+var TB=[["dash","لوحة التحكم"],["proj","المشاريع"],["txs","القيود"],["pt","العملاء والموردون"],["rep","التقارير"]];
+function render(){$("#co").textContent=D.co;$("#tb").innerHTML=TB.map(function(t){return'<button data-t="'+t[0]+'"'+(tab===t[0]?' class="on"':"")+'>'+t[1]+'</button>'}).join("");({dash:dash,proj:proj,txs:txs,pt:parties,rep:rep})[tab]()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-t],[data-a]");if(!b)return;if(b.dataset.t){tab=b.dataset.t;render();window.scrollTo(0,0);return}var a=b.dataset.a,i=+b.dataset.i;
+if(a==="nt")nt();else if(a==="np")np();else if(a==="st")stm(b.dataset.n);else if(a==="csv")csv();
+else if(a==="dt"){D.t=D.t.filter(function(x){return x.id!==i});save();render()}else if(a==="dp"){D.p=D.p.filter(function(x){return x.id!==i});save();render()}});
+document.addEventListener("change",function(e){if(e.target.id==="f1"){fy=e.target.value;txs()}if(e.target.id==="f2"){fp=e.target.value;txs()}});
+$("#gr").onclick=settings;
+load();render();
+</script>
+</body>
+</html>
